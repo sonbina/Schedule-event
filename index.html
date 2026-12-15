@@ -15,7 +15,7 @@
     .main-title { font-size: 26px; font-weight: 900; color: #4a1c7c; letter-spacing: -0.5px; margin-bottom: 4px; }
     .sub-title { font-size: 13.5px; color: #666; font-weight: 600; }
 
-    /* 팬덤 원클릭 통합 바로가기 (4개 핵심 메뉴 + 라디오 신청) */
+    /* 팬덤 원클릭 통합 바로가기 */
     .quick-hub-box { background: linear-gradient(145deg, #faf5ff, #f3e8ff); border: 1.5px solid #d8b4fe; border-radius: 14px; padding: 14px; margin-bottom: 18px; }
     .quick-hub-title { font-size: 14px; font-weight: 800; color: #581c87; margin-bottom: 10px; text-align: center; }
     .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -58,22 +58,18 @@
     .event-title { font-size: 16.5px; font-weight: 900; color: #111; margin-bottom: 5px; line-height: 1.35; }
     .event-sub { font-size: 13px; color: #444; font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
 
-    /* 원클릭 길찾기 버튼 그룹 (행사 일정일 경우 표시) */
+    /* 원클릭 길찾기 버튼 그룹 */
     .map-btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .map-btn { display: flex; justify-content: center; align-items: center; gap: 4px; padding: 11px 8px; border-radius: 9px; font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center; }
     .map-btn:active { opacity: 0.85; }
     .btn-kakao { background-color: #fee500; color: #191919; border: 1px solid #f5dc00; }
     .btn-naver { background-color: #03c75a; color: #fff; border: 1px solid #02b351; }
 
-    /* 방송 시청 안내 박스 (TV 방송일 경우 표시) */
     .tv-guide-box { background-color: #f3f4f6; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: #374151; font-weight: 700; }
-
     .empty-msg { text-align: center; padding: 36px 12px; color: #777; font-size: 14px; background: #fafafa; border-radius: 12px; border: 1px dashed #ddd; line-height: 1.6; }
-
-    /* 하단 안내 */
     .footer-notice { margin-top: 22px; font-size: 12px; color: #777; line-height: 1.6; border-top: 1px solid #eee; padding-top: 14px; }
 
-    /* 손빈아 공식 팬카페 배너 (기존 라디오 페이지 맨 아래와 동일) */
+    /* 공식 팬카페 배너 */
     .fancafe-banner-wrap { margin-top: 20px; text-align: center; }
     .fancafe-banner-link { display: block; text-decoration: none; border-radius: 12px; overflow: hidden; border: 1px solid #ddd; box-shadow: 0 4px 10px rgba(0,0,0,0.08); cursor: pointer; }
     .fancafe-banner-img { width: 100%; display: block; }
@@ -88,7 +84,6 @@
       <div class="sub-title">빛별 가족 전용 원클릭 활동 & 행사장 길찾기</div>
     </div>
 
-    <!-- 요청하신 4가지 팬덤 원클릭 바로가기 + 라디오 신청 -->
     <div class="quick-hub-box">
       <div class="quick-hub-title">💜 빛별 가족 원클릭 바로가기 💜</div>
       <div class="quick-grid">
@@ -108,7 +103,7 @@
           <span class="quick-icon">▶️</span>
           <span>유튜브 원클릭 모음<br/>바로가기</span>
         </a>
-        <a href="https://sonbinah-radio.github.io/Shyguy/" class="quick-btn quick-btn-full">
+        <a href="https://sonbina.github.io/Shyguy/" class="quick-btn quick-btn-full">
           <span class="quick-icon">📻</span>
           <span>라디오 신청곡 원클릭 바로가기</span>
         </a>
@@ -128,21 +123,19 @@
     <div class="schedule-list" id="scheduleList"></div>
 
     <div class="footer-notice">
-      ※ 현장 행사 일정의 '길찾기' 버튼을 누르시면 현재 위치에서 목적지까지 바로 안내됩니다.<br />
+      ※ 현장 행사 일정의 '길찾기' 버튼을 누르시면 도착지가 지정되어 바로 안내됩니다.<br />
       ※ 방송 편성 및 현장 사정에 따라 일정과 장소가 변경될 수 있으니 팬카페 공지를 함께 확인해 주세요.
     </div>
 
-    <!-- 기존 라디오 페이지 맨 아래와 동일한 공식 팬카페 바로가기 배너 -->
     <div class="fancafe-banner-wrap">
       <a href="https://cafe.naver.com/sonbinah" onclick="openFancafe(event)" class="fancafe-banner-link">
-        <img src="https://sonbinah-radio.github.io/Shyguy/banner.jpg" alt="손빈아 1ST MINI ALBUM 나 그대를" class="fancafe-banner-img" onerror="this.style.display='none'" />
+        <img src="https://sonbina.github.io/Shyguy/banner.jpg" alt="손빈아 1ST MINI ALBUM 나 그대를" class="fancafe-banner-img" onerror="this.style.display='none'" />
         <div class="fancafe-banner-caption">💜 손빈아 공식 팬카페 바로가기 (클릭) 💜</div>
       </a>
     </div>
   </div>
 
   <script>
-    // 2026년 12월 스케줄 (16일 이후 일정 중심 구성)
     const SCHEDULES = [
       {
         date: "2026-12-16",
@@ -166,7 +159,9 @@
         title: "재부밀양향우회 송년회 & 금타는 금요일",
         sub: "📍 부산 롯데호텔 크리스탈볼룸 (재부밀양향우회 송년회) / 방송: TV조선 금타는 금요일",
         place: "부산 부산진구 가야대로 772 롯데호텔부산",
-        memo: "현장 행사 길찾기 버튼을 누르면 바로 안내됩니다. (세부 장소 변동 시 팬카페 공지 확인)"
+        lat: "35.1568",
+        lng: "129.0558",
+        memo: "현장 행사 길찾기 버튼을 누르면 도착지가 바로 지정됩니다. (세부 장소 변동 시 팬카페 공지 확인)"
       },
       {
         date: "2026-12-20",
@@ -226,12 +221,13 @@
       return `${Number(parts[1])}월 ${Number(parts[2])}일 (${days[dt.getDay()]})`;
     }
 
-    function buildMapLinks(placeText) {
-      const encoded = encodeURIComponent(placeText.trim());
-      return {
-        kakao: `https://map.kakao.com/?eName=${encoded}`,
-        naver: `https://map.naver.com/p/search/${encoded}`
-      };
+    function buildMapLinks(item) {
+      const encoded = encodeURIComponent(item.place.trim());
+      const kakaoUrl = (item.lat && item.lng)
+        ? `https://map.kakao.com/link/to/${encoded},${item.lat},${item.lng}`
+        : `https://map.kakao.com/link/search/${encoded}`;
+      const naverUrl = `https://map.naver.com/p/search/${encoded}`;
+      return { kakao: kakaoUrl, naver: naverUrl };
     }
 
     function setFilter(mode) {
@@ -275,7 +271,7 @@
 
         let actionHtml = "";
         if (item.place) {
-          const links = buildMapLinks(item.place);
+          const links = buildMapLinks(item);
           actionHtml = `
             <div class="map-btn-group">
               <a href="${links.kakao}" target="_blank" rel="noopener" class="map-btn btn-kakao">🟡 카카오맵 길찾기</a>
