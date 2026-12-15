@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>손빈아 (빛별 가족 전용) 공식 스케줄 & 원클릭 길찾기</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    body { background-color: #f4f5f7; color: #111; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 480px; background-color: #fff; min-height: 100vh; padding: 20px 16px 40px; box-shadow: 0 0 10px rgba(0,0,0,0.05); }
+    
+    /* 상단 헤더 */
+    .header { text-align: center; margin-bottom: 18px; }
+    .family-badge { display: inline-block; background-color: #f3e8ff; color: #6b21a8; font-size: 12.5px; font-weight: 800; padding: 5px 14px; border-radius: 20px; margin-bottom: 10px; }
+    .main-title { font-size: 26px; font-weight: 900; color: #4a1c7c; letter-spacing: -0.5px; margin-bottom: 4px; }
+    .sub-title { font-size: 13.5px; color: #666; font-weight: 600; margin-bottom: 12px; }
+    .guide-box { background-color: #fafafa; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #444; font-weight: 600; }
+
+    /* 필터 탭 */
+    .filter-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 14px; }
+    .filter-btn { padding: 10px; border-radius: 8px; border: 1px solid #ddd; background-color: #fff; font-size: 13.5px; font-weight: 700; color: #555; cursor: pointer; }
+    .filter-btn.active { background-color: #4a1c7c; color: #fff; border-color: #4a1c7c; }
+
+    /* 일정 리스트 및 카드 */
+    .schedule-list { display: flex; flex-direction: column; gap: 14px; }
+    .schedule-card { border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 16px; background-color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .schedule-card.upcoming { border-color: #9333ea; background-color: #fcfaff; }
+    .schedule-card.ended { opacity: 0.65; background-color: #f9fafb; }
+
+    .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .status-badge { font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+    .status-badge.today { background-color: #e03131; color: #fff; }
+    .status-badge.upcoming { background-color: #dcfce7; color: #166534; }
+    .status-badge.ended { background-color: #e5e7eb; color: #4b5563; }
+    .date-time { font-size: 13.5px; font-weight: 700; color: #333; }
+
+    .event-title { font-size: 17px; font-weight: 900; color: #111; margin-bottom: 6px; line-height: 1.35; }
+    .event-place { font-size: 13.5px; color: #444; font-weight: 600; margin-bottom: 14px; line-height: 1.4; }
+
+    /* 원클릭 길찾기 버튼 그룹 */
+    .map-btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .map-btn { display: flex; justify-content: center; align-items: center; gap: 4px; padding: 11px 8px; border-radius: 9px; font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center; transition: opacity 0.15s; }
+    .map-btn:active { opacity: 0.8; }
+    .btn-kakao { background-color: #fee500; color: #191919; border: 1px solid #f5dc00; }
+    .btn-naver { background-color: #03c75a; color: #fff; border: 1px solid #02b351; }
+
+    .memo-box { background-color: #f3f4f6; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: #374151; font-weight: 600; line-height: 1.4; }
+
+    .empty-msg { text-align: center; padding: 36px 12px; color: #777; font-size: 14px; background: #fafafa; border-radius: 12px; border: 1px dashed #ddd; line-height: 1.6; }
+
+    /* 하단 안내 및 보조 링크 */
+    .footer-notice { margin-top: 22px; font-size: 12px; color: #777; line-height: 1.6; border-top: 1px solid #eee; padding-top: 14px; }
+    .sub-nav-links { display: flex; justify-content: center; gap: 12px; margin-top: 14px; font-size: 13px; font-weight: 700; }
+    .sub-nav-links a { color: #4a1c7c; text-decoration: none; padding: 6px 12px; background: #f3e8ff; border-radius: 8px; }
+
+    /* 손빈아 공식 팬카페 배너 (기존 라디오 페이지와 동일 구성) */
+    .fancafe-banner-wrap { margin-top: 20px; text-align: center; }
+    .fancafe-banner-link { display: block; text-decoration: none; border-radius: 12px; overflow: hidden; border: 1px solid #ddd; box-shadow: 0 4px 10px rgba(0,0,0,0.08); cursor: pointer; }
+    .fancafe-banner-img { width: 100%; display: block; }
+    .fancafe-banner-caption { background-color: #4a1c7c; color: #fff; font-size: 14px; font-weight: 700; padding: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="family-badge">✨ 빛별 가족 전용 스케줄 안내 ✨</div>
+      <div class="main-title">손빈아 공식 스케줄</div>
+      <div class="sub-title">손빈아 & 빛별 가족 원클릭 길찾기</div>
+      <div class="guide-box">📍 길찾기 버튼을 누르시면 현재 위치에서 행사장까지 바로 안내됩니다.</div>
+    </div>
+
+    <div class="filter-tabs">
+      <button type="button" class="filter-btn active" id="btnUpcoming" onclick="setFilter('upcoming')">다가오는 일정 보기</button>
+      <button type="button" class="filter-btn" id="btnAll" onclick="setFilter('all')">전체 일정 보기</button>
+    </div>
+
+    <div class="schedule-list" id="scheduleList">
+      <div class="empty-msg">일정을 불러오는 중입니다...</div>
+    </div>
+
+    <div class="footer-notice">
+      ※ 출발지는 입력하지 않으셔도 각자 스마트폰의 현재 위치로 자동 설정됩니다.<br />
+      ※ 현장 사정에 따라 행사 시간 및 장소가 변경될 수 있으니 팬카페 공지를 함께 확인해 주세요.
+    </div>
+
+    <div class="sub-nav-links">
+      <a href="https://sonbinah-radio.github.io/Shyguy/">📻 라디오 신청곡 원클릭 바로가기</a>
+    </div>
+
+    <!-- 기존 페이지 맨 아래와 동일한 공식 팬카페 바로가기 배너 -->
+    <div class="fancafe-banner-wrap">
+      <a href="https://cafe.naver.com/sonbinah" onclick="openFancafe(event)" class="fancafe-banner-link">
+        <img src="https://sonbinah-radio.github.io/Shyguy/banner.jpg" alt="손빈아 1ST MINI ALBUM 나 그대를" class="fancafe-banner-img" onerror="this.style.display='none'" />
+        <div class="fancafe-banner-caption">💜 손빈아 공식 팬카페 바로가기 (클릭) 💜</div>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // [구글 스프레드시트 자동 연동 설정]
+    // 1. 구글 시트 첫 번째 행(제목줄)을 순서대로: 날짜 | 시간 | 행사명 | 장소 | 안내메모 로 만듭니다.
+    // 2. [파일] > [공유] > [웹에 게시] > '쉼표로 구분된 값(.csv)'을 선택해 게시 후 링크를 아래에 붙여넣으세요.
+    // 3. 아래 SHEET_CSV_URL이 비어있을 때는 하단의 샘플 일정(FALLBACK_SCHEDULES)이 표시됩니다.
+    // =========================================================================
+    const SHEET_CSV_URL = "";
+
+    // 구글 시트 연결 전 기본으로 표시되는 예시 일정 (직접 수정해서 쓰셔도 됩니다)
+    const FALLBACK_SCHEDULES = [
+      {
+        date: "2026-12-20",
+        time: "오후 2:00",
+        title: "목포 평화광장 송년 음악회",
+        place: "전남 목포시 평화로 82 (평화광장 특설무대)",
+        memo: "단체 버스 및 집결 시간: 팬카페 공지사항 참조"
+      },
+      {
+        date: "2026-12-27",
+        time: "오후 5:00",
+        title: "KBS 가요무대 공개방송 녹화",
+        place: "서울 영등포구 여의공원로 13 KBS 별관",
+        memo: "드레스코드: 보라색 응원복 및 야광봉 소지"
+      }
+    ];
+
+    let allSchedules = [];
+    let currentFilter = "upcoming";
+
+    function openFancafe(e) {
+      e.preventDefault();
+      window.location.href = "https://cafe.naver.com/sonbinah";
+    }
+
+    function getTodayKSTString() {
+      const now = new Date();
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const kst = new Date(utc + (9 * 3600000));
+      const y = kst.getFullYear();
+      const m = String(kst.getMonth() + 1).padStart(2, "0");
+      const d = String(kst.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateWithDay(dateStr) {
+      const clean = dateStr.trim().replace(/\./g, "-");
+      const parts = clean.split("-");
+      if (parts.length !== 3) return dateStr;
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const days = ["일", "월", "화", "수", "목", "금", "토"];
+      const dayName = isNaN(dt.getDay()) ? "" : ` (${days[dt.getDay()]})`;
+      return `${parts[0]}.${parts[1].padStart(2, "0")}.${parts[2].padStart(2, "0")}${dayName}`;
+    }
+
+    // 한글 목적지만으로 카카오맵 / 네이버지도 길찾기 URL 자동 생성
+    function buildMapLinks(placeText) {
+      // 괄호 안 부가설명(예: 특설무대) 제거 후 순수 장소/주소 추출
+      const cleanPlace = placeText.replace(/\(.*?\)/g, "").trim() || placeText.trim();
+      const encoded = encodeURIComponent(cleanPlace);
+      return {
+        kakao: `https://map.kakao.com/?eName=${encoded}`,
+        naver: `https://map.naver.com/p/search/${encoded}`
+      };
+    }
+
+    // CSV 파싱 (따옴표 포함 셀 처리)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((ch === '
+' || ch === '') && !inQuotes) {
+          if (ch === '' && next === '
+') i++;
+          row.push(cell.trim());
+          if (row.some(v => v !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(v => v !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    async function loadSchedules() {
+      if (!SHEET_CSV_URL) {
+        allSchedules = FALLBACK_SCHEDULES;
+        renderSchedules();
+        return;
+      }
+
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+        // 첫 행(헤더) 제외
+        allSchedules = rows.slice(1).map(cols => ({
+          date: cols[0] || "",
+          time: cols[1] || "",
+          title: cols[2] || "",
+          place: cols[3] || "",
+          memo: cols[4] || ""
+        })).filter(item => item.date && item.title);
+      } catch (err) {
+        allSchedules = FALLBACK_SCHEDULES;
+      }
+      renderSchedules();
+    }
+
+    function setFilter(mode) {
+      currentFilter = mode;
+      document.getElementById("btnUpcoming").classList.toggle("active", mode === "upcoming");
+      document.getElementById("btnAll").classList.toggle("active", mode === "all");
+      renderSchedules();
+    }
+
+    function renderSchedules() {
+      const todayStr = getTodayKSTString();
+      const listEl = document.getElementById("scheduleList");
+
+      const enriched = allSchedules.map(item => {
+        const normDate = item.date.trim().replace(/\./g, "-");
+        let status = "upcoming";
+        if (normDate === todayStr) status = "today";
+        else if (normDate < todayStr) status = "ended";
+        return { ...item, normDate, status };
+      });
+
+      // 날짜순 정렬
+      enriched.sort((a, b) => a.normDate.localeCompare(b.normDate));
+
+      const filtered = currentFilter === "upcoming"
+        ? enriched.filter(i => i.status === "today" || i.status === "upcoming")
+        : enriched;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-msg">
+            현재 예정된 다가오는 일정이 없습니다.<br/>
+            상단 <strong>'전체 일정 보기'</strong>를 누르시면 지난 일정도 확인하실 수 있습니다.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const badgeText = item.status === "today" ? "🔥 오늘 행사" : (item.status === "upcoming" ? "📅 다가오는 일정" : "종료된 일정");
+        const links = buildMapLinks(item.place);
+        const memoHtml = item.memo ? `<div class="memo-box">📢 ${item.memo}</div>` : "";
+
+        return `
+          <div class="schedule-card ${item.status}">
+            <div class="card-top">
+              <span class="status-badge ${item.status}">${badgeText}</span>
+              <span class="date-time">${formatDateWithDay(item.normDate)} ${item.time}</span>
+            </div>
+            <div class="event-title">🎤 ${item.title}</div>
+            <div class="event-place">📍 ${item.place}</div>
+            <div class="map-btn-group">
+              <a href="${links.kakao}" target="_blank" rel="noopener" class="map-btn btn-kakao">🟡 카카오맵 길찾기</a>
+              <a href="${links.naver}" target="_blank" rel="noopener" class="map-btn btn-naver">🟢 네이버지도 길찾기</a>
+            </div>
+            ${memoHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    loadSchedules();
+  </script>
+</body>
+</html>
